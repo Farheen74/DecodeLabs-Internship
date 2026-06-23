@@ -1,0 +1,148 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:#050816;
+}
+
+.background{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at top left,#7c3aed,transparent 30%),
+    radial-gradient(circle at bottom right,#06b6d4,transparent 30%),
+    radial-gradient(circle at center,#1e293b,transparent 50%);
+    animation:bgMove 8s infinite alternate;
+}
+
+@keyframes bgMove{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.1);
+    }
+}
+
+.chat-container{
+    position:relative;
+    width:450px;
+    height:720px;
+    margin:auto;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(25px);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 0 40px rgba(0,0,0,0.5);
+}
+
+.chat-header{
+    padding:25px;
+    background:linear-gradient(135deg,#7c3aed,#06b6d4);
+    color:white;
+}
+
+.chat-header h2{
+    font-size:28px;
+}
+
+.chat-header p{
+    opacity:0.9;
+    margin-top:5px;
+}
+
+.chat-box{
+    height:560px;
+    overflow-y:auto;
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.bot-message,
+.user-message{
+    padding:15px 20px;
+    border-radius:20px;
+    max-width:80%;
+    line-height:1.6;
+    animation:fadeIn 0.3s ease;
+}
+
+.bot-message{
+    background:#1e293b;
+    color:white;
+    align-self:flex-start;
+}
+
+.user-message{
+    background:linear-gradient(135deg,#7c3aed,#06b6d4);
+    color:white;
+    align-self:flex-end;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.input-area{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    display:flex;
+    gap:10px;
+    padding:20px;
+    background:rgba(255,255,255,0.05);
+}
+
+.input-area input{
+    flex:1;
+    padding:16px;
+    border:none;
+    outline:none;
+    border-radius:15px;
+    background:#0f172a;
+    color:white;
+    font-size:15px;
+}
+
+.input-area button{
+    padding:16px 24px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(135deg,#7c3aed,#06b6d4);
+    color:white;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.input-area button:hover{
+    transform:scale(1.05);
+}
+
+.chat-box::-webkit-scrollbar{
+    width:5px;
+}
+
+.chat-box::-webkit-scrollbar-thumb{
+    background:#7c3aed;
+    border-radius:10px;
+}
