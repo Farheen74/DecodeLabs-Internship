@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Recommendation System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <div class="hero-badge">AI Recommendation</div>
+
+    <div class="header">
+        <h1>Get personalized movie, music, sports, book, and tech ideas.</h1>
+        <p>Type your interest and get instantly matched recommendations across categories.</p>
+    </div>
+
+    <form method="POST" autocomplete="off">
+        <div class="input-row">
+            <input
+                type="text"
+                name="interest"
+                placeholder="Try: Movies, Sports, AI, Books, Music..."
+                value="{{ interest }}"
+                required
+            >
+            <button type="submit">Get Recommendations</button>
+        </div>
+    </form>
+
+    <div class="chips-label">Popular examples:</div>
+    <div class="chips">
+        {% for sample in sample_interests %}
+            <button class="chip" type="button" onclick="selectSample(this)">{{ sample }}</button>
+        {% endfor %}
+    </div>
+
+    {% if result %}
+    <div class="recommendation-box">
+        <div class="recommendation-header">
+            <div>
+                <h2>{{ message }}</h2>
+                <p class="result-note">Showing {{ result|length }} recommendations.</p>
+            </div>
+        </div>
+
+        <div class="cards">
+            {% for item in result %}
+            <div class="card">
+                <span class="emoji">{{ item.emoji }}</span>
+                <h3>{{ item.name }}</h3>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <footer class="page-footer">Built with Flask, simple keywords, and vibrant recommendations.</footer>
+</div>
+
+<script>
+function selectSample(button) {
+    document.querySelector('[name="interest"]').value = button.textContent;
+    document.querySelector('form').submit();
+}
+</script>
+
+</body>
+</html>
